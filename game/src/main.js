@@ -67,7 +67,7 @@ function bidChip(row, seat) {
   const reason = seat === 'A' ? row.reasonA : row.reasonB;
   if (bid === null) return `<span class="bidchip invalid">PASS</span><div class="muted">${esc(reason)}</div>`;
   const cls = row.winnerSeat === seat ? 'win' : valid ? '' : 'invalid';
-  return `<span class="bidchip ${cls}">${bid}</span><div class="muted">${esc(reason)}${row.winnerSeat === seat ? ` · +${row.profit} pts` : ''}</div>`;
+  return `<span class="bidchip ${cls}">${esc(bid)}</span><div class="muted">${esc(reason)}${row.winnerSeat === seat ? ` · +${row.profit} pts` : ''}</div>`;
 }
 
 function botCard(side, row) {
@@ -91,7 +91,7 @@ function legTable(log, legIndex, cursor, clickable) {
       : `<span class="pill ${r.winnerSeat.toLowerCase()}">${esc(r.winnerSeat === 'A' ? leg.seatAName : leg.seatBName)}</span>`;
     return `<tr class="${cls} ${clickable ? 'clickable' : ''}" ${clickable ? `data-act="jump" data-cursor="${globalIndex}"` : ''}>
       <td>#${r.order}</td><td>${r.size}u</td><td>≤${r.ceiling}</td><td>${r.cost}</td>
-      <td>${r.bidA ?? 'pass'}</td><td>${r.bidB ?? 'pass'}</td><td>${winner}</td>
+      <td>${esc(r.bidA ?? 'pass')}</td><td>${esc(r.bidB ?? 'pass')}</td><td>${winner}</td>
       <td>${r.profit ? '+' + r.profit : '—'}</td><td>${r.capacityA}/${r.capacityB}</td>
       <td>${r.scoreA}–${r.scoreB}</td></tr>`;
   }).join('');
@@ -280,7 +280,7 @@ export function renderDeveloper() {
     <p><button class="action" data-act="dev-import">Validate &amp; replay import</button>
     <label style="display:inline-flex">or file <input type="file" id="dev-file" accept=".json,application/json"></label></p>
     ${state.dev.message ? `<div class="why">${esc(state.dev.message)}</div>` : ''}
-    <p class="rule">Import validates structure, totals, winner and the log hash before replaying.</p>
+    <p class="rule">Import replay-verifies the log before replaying: orders must match the seed, seats must swap in leg 2, and every winner/profit/capacity/score must re-derive from the recorded bids — a recomputed hash alone is not accepted.</p>
   </div></div>`;
 }
 

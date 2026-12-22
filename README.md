@@ -71,7 +71,11 @@ Orders come from a seeded PRNG (xmur3 + mulberry32) and Zufall-fix derives its
 bids from the seed, so **the same seed and the same two bots always produce
 exactly the same duel log**. The short hash shown on the Arena and Replay
 screens is a dual FNV-1a hash of the canonical log JSON; imported logs are
-rejected if their hash, totals or winner don't match their contents.
+replay-verified before they open: the orders must be exactly the ones the
+seed generates, leg 2 must swap the seats, and every row's validity, winner,
+profit, capacity and score must re-derive from the recorded bids — so editing
+a winner or inflating a profit is rejected even if the hash is recomputed to
+match, as are non-integer bids.
 
 ## Bot interface
 
